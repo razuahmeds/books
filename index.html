@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeStory Hub - Digital Library for Developers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-wrapper">
+            <div class="login-box">
+                <div class="login-header">
+                    <i class="fas fa-terminal"></i>
+                    <h1>CodeStory Hub</h1>
+                    <p>Where developers discover amazing stories</p>
+                </div>
+                
+                <form id="loginForm" class="auth-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="loginUsername" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login to Library
+                    </button>
+                </form>
+                
+                <div class="demo-info">
+                    <h4>Demo Access:</h4>
+                    <p>Username: <code>BD BOOKS</code></p>
+                    <p>Password: <code>books123</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardScreen" class="screen">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-terminal"></i>
+                    <span>CodeStory Hub</span>
+                </div>
+                <div class="nav-menu">
+                    <span id="userGreeting">Welcome back!</span>
+                    <button id="logoutButton" class="nav-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="dashboard-main">
+            <div class="content-container">
+                <section class="hero-section">
+                    <h2>Discover Your Next Great Read</h2>
+                    <p>Curated stories and books for the coding community</p>
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchBooks" placeholder="Search books, authors, genres...">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="books-section">
+                    <div class="section-header">
+                        <h3>Featured Books</h3>
+                        <div class="view-toggle">
+                            <button id="gridView" class="view-btn active">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                            <button id="listView" class="view-btn">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="booksContainer" class="books-grid">
+                        <!-- Books will be populated here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Book Reader -->
+    <div id="readerScreen" class="screen">
+        <div class="reader-nav">
+            <div class="reader-nav-container">
+                <button id="backToDashboard" class="nav-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Library
+                </button>
+                <div class="book-info-nav">
+                    <h3 id="currentBookTitle">Book Title</h3>
+                    <span id="currentBookAuthor">Author Name</span>
+                </div>
+                <div class="reader-actions">
+                    <button id="downloadCurrentBook" class="action-btn download-btn">
+                        <i class="fas fa-download"></i>
+                        Download
+                    </button>
+                    <button id="contactBookAuthor" class="action-btn contact-btn">
+                        <i class="fas fa-envelope"></i>
+                        Contact Author
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="reader-content">
+            <div class="reading-area">
+                <div id="bookContentArea" class="book-content">
+                    <!-- Book content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Author Modal -->
+    <div id="contactModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Contact Author</h3>
+                <button class="modal-close" id="closeContactModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="contactAuthorForm">
+                    <div class="form-field">
+                        <label for="messageSubject">Subject</label>
+                        <input type="text" id="messageSubject" placeholder="Enter subject..." required>
+                    </div>
+                    <div class="form-field">
+                        <label for="messageContent">Your Message</label>
+                        <textarea id="messageContent" rows="6" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelMessage">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed successfully!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
